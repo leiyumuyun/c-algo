@@ -1,0 +1,9 @@
+# 代码保持 Windows 风格的 CRLF（与原题解文件一致），文档与 Makefile 用 LF
+* text=auto
+*.c        text eol=crlf
+*.h        text eol=crlf
+Makefile   text eol=lf
+*.md       text eol=lf
+*.sh       text eol=lf
+.gitignore     text eol=lf
+.gitattributes text eol=lf

@@ -40,16 +40,29 @@ c-algo/
 - `Makefile` / `*.md` / `*.sh`：LF
 - 以上由 `.gitattributes` 固化，不要手工混用（CRLF 的 Makefile 在 Linux 下会报 `missing separator`）
 
-## 两处副本
+## 两处副本（同一份内容，两个位置）
 
-同一份内容在两处存在，改动后按需同步（任选其一手动执行）：
+- Windows 工作副本：`E:\deepseek cube\c-algo`
+- WSL 副本：`~/projects/c-algo`（Ubuntu 26.10，gcc 15.3.0，make 4.4.1）
 
-- Windows（工作副本）：`E:\deepseek cube\c-algo`
-- WSL：`~/projects/c-algo`
+两边各自是独立 git 仓库，**不要直接互相 `git push`**；改完手动同步一次：
 
 ```bash
 # Windows -> WSL
-rsync -a --exclude '.git' "/mnt/e/deepseek cube/c-algo/" ~/projects/c-algo/
+rsync -rlt --no-perms --no-owner --no-group --exclude '.git' --exclude '*.exe' \
+      "/mnt/e/deepseek cube/c-algo/" ~/projects/c-algo/
+
 # WSL -> Windows
-rsync -a --exclude '.git' ~/projects/c-algo/ "/mnt/e/deepseek cube/c-algo/"
+rsync -rlt --no-perms --no-owner --no-group --exclude '.git' --exclude '*.exe' \
+      ~/projects/c-algo/ "/mnt/e/deepseek cube/c-algo/"
 ```
+
+`--no-perms` 不是可选项：`/mnt/e` 是 drvfs 挂载，权限一律 777，
+用 `rsync -a` 会把 777 拷进 WSL 仓库，`git status` 立刻变成一片 `M`。
+WSL 仓库已设 `core.fileMode false` 兜底。
+
+## 当前状态
+
+- 已入库：力扣 1. 两数之和（1 题）
+- 未入库：课程作业（`course/` 下暂无作业，等第一次作业加入）
+- 远端：**尚未配置**，两个仓库都只有本地提交

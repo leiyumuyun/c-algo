@@ -11,3 +11,6 @@ build/
 *.swp
 Thumbs.db
 desktop.ini
+
+# 收件箱：未整理的原始 .c 不进仓库
+leetcode/未整理/

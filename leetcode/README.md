@@ -14,6 +14,7 @@
 | --- | --- | --- | --- | --- |
 | 1 | [两数之和](https://leetcode.cn/problems/two-sum/) | 简单 | 暴力枚举 O(n²)，进阶 O(n) 哈希表 TODO | [`0001-two-sum`](./0001-two-sum/) |
 | 2 | [两数相加](https://leetcode.cn/problems/add-two-numbers/) | 中等 | 哑结点 + 逐位相加 + 进位；链表长度不等与末尾进位 | [`0002-add-two-numbers`](./0002-add-two-numbers/) |
+| 3 | [无重复字符的最长子串](https://leetcode.cn/problems/longest-substring-without-repeating-characters/) | 中等 | 滑动窗口 + `last_pos[256]`；重复位在窗内才动 `left`（`abba` 陷阱） | [`0003-longest-substring-without-repeating-characters`](./0003-longest-substring-without-repeating-characters/) |
 
 ## 新增一题的步骤
 

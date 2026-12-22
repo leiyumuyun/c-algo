@@ -19,10 +19,15 @@ c-algo/
 │   │   ├── test.c
 │   │   ├── Makefile
 │   │   └── README.md
-│   └── 0003-longest-substring-without-repeating-characters/
-│       ├── solution.c
-│       ├── test.c             # 无 solution.h：本题不涉及结构体
-│       ├── Makefile           # 多一个 -include string.h（strlen 用）
+│   ├── 0003-longest-substring-without-repeating-characters/
+│   │   ├── solution.c
+│   │   ├── test.c             # 无 solution.h：本题不涉及结构体
+│   │   ├── Makefile           # 多一个 -include string.h（strlen 用）
+│   │   └── README.md
+│   └── 0004-median-of-two-sorted-arrays/
+│       ├── solution.c         # 提交版自带 limits.h，零注入（实测）
+│       ├── test.c
+│       ├── Makefile
 │       └── README.md
 └── course/                    # 课程作业（另一个流程维护）
     └── README.md
@@ -35,6 +40,7 @@ c-algo/
 | 力扣 | 1. 两数之和（简单） | 暴力枚举 `O(n²)`；`returnSize` 语义、`malloc`/`free` | [`leetcode/0001-two-sum`](./leetcode/0001-two-sum/) |
 | 力扣 | 2. 两数相加（中等） | 链表逐位相加 + 进位；哑结点、`struct ListNode` 注入 | [`leetcode/0002-add-two-numbers`](./leetcode/0002-add-two-numbers/) |
 | 力扣 | 3. 无重复字符的最长子串（中等） | 滑动窗口 + `last_pos[256]`；`>= left` 守卫、`-include string.h` | [`leetcode/0003-longest-substring-without-repeating-characters`](./leetcode/0003-longest-substring-without-repeating-characters/) |
+| 力扣 | 4. 寻找两个正序数组的中位数（困难） | 二分分割；哨兵依赖值域；提交版自带 `limits.h` 零注入 | [`leetcode/0004-median-of-two-sorted-arrays`](./leetcode/0004-median-of-two-sorted-arrays/) |
 | 课程作业 | 暂无 | — | [`course/`](./course/) |
 
 ## 编译约定
@@ -44,6 +50,7 @@ c-algo/
   - 基础：`-include stdlib.h`（力扣会自动注入 `<stdlib.h>`，本地不会）
   - 链表题：再加 `-include solution.h`（`struct ListNode` 同理不在提交内容里）
   - 调了 `strlen` 的题：再加 `-include string.h`（力扣 C 环境注入；漏了的话 WSL gcc 15 直接 error，本机 4.9.2 报 warning）
+  - 提交版**自带**所需 include 的题（如 0004 的 `limits.h`）：零注入即可编译，实测过就别硬加
 - `-std=c99` 固定写进 Makefile：本机 gcc 4.9.2 不加也能编过（GNU 扩展），但固定住更可预期
 - Windows 本机**没有 `make`**，用 Dev-C++ 自带的 `mingw32-make`；WSL / Linux 用 `make`
 - 编译产物（`*.exe`、`*.o`、`a.out`、`build/`）一律不入库，见 `.gitignore`
@@ -87,6 +94,6 @@ cmd /c mklink /J "C:\Users\lei\Desktop\大学\leetcode" "E:\deepseek cube\c-algo
 
 ## 当前状态
 
-- 已推送：`main` 5 个提交，力扣 3 题（1. 两数之和 / 2. 两数相加 / 3. 无重复字符的最长子串）
+- 已推送：`main` 6 个提交，力扣 4 题（1. 两数之和 / 2. 两数相加 / 3. 无重复字符的最长子串 / 4. 寻找两个正序数组的中位数）
 - `course/` 目前只有占位 README，由另一个流程维护，本仓库只管力扣部分
 - 整理流程已固化成 skill：`leetcode-git-archive`（见 `~/.dsh/skills/`）
